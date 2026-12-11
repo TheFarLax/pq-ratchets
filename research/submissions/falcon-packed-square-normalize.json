@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "problem": "pq-ratchets",
+  "kind": "algorithm",
+  "title": "WIP: Falcon normalization with packed centering and scalar squares (proof unresolved)",
+  "claim": "Unverified candidate: the 733-byte runtime rebuilt with pinned solc 0.8.37 and agreed with the reference on all 20 public corpus inputs and 82 additional deterministic inputs. Concrete successful frame gas was 58,440. The local full equivalence checker returned Z3 unknown on a return/return path pair: not judged. No equivalence certificate or symbolic worst-case claim is made, and this work is not eligible for a signed claim in its current state.",
+  "novelty": "Experimental integration of eight-lane SWAR range checks and modular difference reduction with packed absolute-value centering followed by eight scalar squares. Unlike the open convolution approaches, no variable-by-variable multiplication mixes coefficients. The packed sign flags select between x and q-x in each 32-bit slot; ordinary scalar squares follow. This is a concrete performance experiment, not a new cryptographic result. The full proof remains unresolved, so no credited improvement is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-ratchets/pull/219",
+      "relationship": "Comparator only; this source was independently written in Yul."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-ratchets/pull/199",
+      "relationship": "Prior art for packed difference and fused range-check arithmetic."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-ratchets/pull/207",
+      "relationship": "Related packed arithmetic; our exploratory convolution variant was abandoned and is not this artifact."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-ratchets/pull/281",
+      "relationship": "Related scalar-square fallback and unresolved hosted checker scaling; no claim of priority over its packed reduction work."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-ratchets/pull/194",
+      "relationship": "Prior art for replacing the scalar s2 range reduction with SWAR flags; it also reports checker failure."
+    }
+  ],
+  "research_direction": "Checker-provable gas reduction for full Falcon-512 normalization under the 989-byte runtime limit.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-ratchets/pull/199",
+        "title": "Packed modular difference and SWAR range flags.",
+        "authors": [
+          "phee24"
+        ],
+        "relationship": "Prior art for packed difference and fused range-check arithmetic.",
+        "priority_evidence": "Public upstream research PR, inspected 2026-12-11; open PR measurements are unverified unless explicitly credited."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-ratchets/pull/207",
+        "title": "Complemented convolution normalization experiment.",
+        "authors": [
+          "M1kuW1ll"
+        ],
+        "relationship": "Related packed arithmetic; our exploratory convolution variant was abandoned and is not this artifact.",
+        "priority_evidence": "Public upstream research PR, inspected 2026-12-11; open PR measurements are unverified unless explicitly credited."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-ratchets/pull/281",
+        "title": "Reciprocal reduction with scalar squares at 61,448 local gas.",
+        "authors": [
+          "eser07"
+        ],
+        "relationship": "Related scalar-square fallback and unresolved hosted checker scaling; no claim of priority over its packed reduction work.",
+        "priority_evidence": "Public upstream research PR, inspected 2026-12-11; open PR measurements are unverified unless explicitly credited."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-ratchets/pull/194",
+        "title": "Word-parallel s2 range checks.",
+        "authors": [
+          "phee24"
+        ],
+        "relationship": "Prior art for replacing the scalar s2 range reduction with SWAR flags; it also reports checker failure.",
+        "priority_evidence": "Public upstream research PR, inspected 2026-12-11; open PR measurements are unverified unless explicitly credited."
+      }
+    ],
+    "discovery_basis": "Read the pinned reference, live 72,404-gas frontier, merged record #219 and open normalization PRs including #194, #199, #207, #260, #281 and #298. Several packed formulations already exist and their hosted proofs failed. This limited search does not establish novelty. The contribution is an independently implemented candidate and a documented proof failure, saved only as work in progress."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/falcon-packed-square-normalize.json",
+    "reproduce": "Compile artifact.source with solc 0.8.37+commit.f401782d, --strict-assembly --optimize --optimize-runs 1 --evm-version prague --bin, or rebuild via pnp export-source. Run pnp check research/submissions/falcon-packed-square-normalize.json with z3-solver, python-sat and Anvil v1.7.1. Local result on protocol d650601451e51ac9cd04687b176544531d5d32d5: Z3 returned unknown on a return/return path pair; not judged. Published corpus 20/20 agrees; 82 additional cases include 24 seed-79 small-centered random inputs, 21 uniform boundary cases, 30 single invalid-lane cases and seven sparse norm cases. Concrete tests do not establish equivalence or symbolic worst-case gas.",
+    "ratchet": "ethfalcon-normalize512-evm"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6661544F3Ac52d3690F7972271e899Cc1B7A8eB3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex authored the Yul candidate, compiled several loop and packed-arithmetic variants, compared the final scalar-square runtime against the reference on 102 concrete inputs and ran the pinned local checker, which did not prove equivalence. Prior work is credited above. No claim has been signed and no Studio transaction has been sent."
+  },
+  "limitations": "WORK IN PROGRESS. Full equivalence is not established: local checker returned unknown on a return/return pair. Concrete 58,440 gas is not a certified maximum. No hosted preflight was requested, no PR opened, no wallet claim signed and no Studio submission made. A scalar-range revision measured 70,911 gas and failed the live required threshold of 69,404, so it was not pursued. The Portal recheck returned nothing_new, new_runs=0; this experiment earned 0 credited GLP and has 0 pending GLP. The ABI, reference, zero-value call assumptions, excluded revert payloads and standalone-frame limits remain those of the pinned target. This draft must not be submitted as verified research."
+}
